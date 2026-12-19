@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prathamesh Gursal, a full-stack and AI engineer in Pune, India.">
+  <title>Prathamesh Gursal | Profile</title>
+  <style>
+    /* Hallmark · scope: component · genre: editorial · theme: brand · signature: a day and night hillscape */
+    /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, a local hill fort ties the landscape to Pune */
+    :root {
+      color-scheme: light;
+      --canvas: #e8eee9;
+      --card: #fcfdf9;
+      --ink: #142e26;
+      --muted: #50645b;
+      --line: #d4dfd6;
+      --soft: #edf3ed;
+      --hover: #dfeade;
+      --accent: #1b4135;
+      --on-accent: #fafff9;
+      --focus: #b3431a;
+      --sky: #ffdfad;
+      --cloud: #fff1cc;
+      --sun: #fff9df;
+      --far: #e8ac74;
+      --middle: #ae9670;
+      --ridge: #587469;
+      --trees: #264f45;
+      --flag: #ce4926;
+      --font: "Segoe UI", system-ui, sans-serif;
+      --inset: clamp(1.25rem, 6vw, 2rem);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --canvas: #0c1917;
+      --card: #162924;
+      --ink: #f1f6ef;
+      --muted: #b4c9bf;
+      --line: #364e46;
+      --soft: #223b33;
+      --hover: #314f44;
+      --accent: #c0e7cf;
+      --on-accent: #112b23;
+      --focus: #ffbc8b;
+      --sky: #202f50;
+      --cloud: #394c70;
+      --sun: #ffefcb;
+      --far: #586587;
+      --middle: #394f6a;
+      --ridge: #233c4c;
+      --trees: #0a2026;
+      --flag: #ff9163;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { overflow-x: clip; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 1rem/1.5 var(--font);
+    }
+
+    main {
+      width: min(100%, 27rem);
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 1.5rem;
+      background: var(--card);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 1.5rem 1.5rem 0 0;
+      background: var(--sky);
+      image-rendering: pixelated;
+    }
+
+    .content { padding: 0 var(--inset) var(--inset); }
+    .identity, .actions, li, button, .location, .socials { display: flex; align-items: center; }
+    .identity { justify-content: space-between; }
+    .initials {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 5rem;
+      aspect-ratio: 1;
+      margin-top: -2.5rem;
+      background: var(--accent);
+      color: var(--on-accent);
+      box-shadow: 0 0 0 5px var(--card);
+      border-radius: 1.125rem;
+      font-size: 1.875rem;
+      letter-spacing: -.04em;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 1rem 0 .25rem;
+      font-size: clamp(1.5rem, 6.9vw, 2rem);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -.035em;
+      min-width: 0;
+      overflow-wrap: break-word;
+      text-wrap: balance;
+    }
+    p { margin: 0; }
+    .role { font-size: 1.0625rem; }
+    .location { margin-top: .5rem; gap: .375rem; color: var(--muted); font-size: .9375rem; }
+    svg {
+      width: 1.125rem;
+      height: 1.125rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      list-style: none;
+      margin: 1.5rem 0;
+      padding: 0;
+    }
+    li {
+      padding: .375rem .75rem;
+      border-radius: .5rem;
+      background: var(--soft);
+      font-size: .875rem;
+      font-weight: 500;
+    }
+    .actions {
+      flex-wrap: wrap;
+      gap: .75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+    }
+    button, a { color: inherit; }
+    button, .socials a {
+      min-height: 2.875rem;
+      min-width: 2.875rem;
+      justify-content: center;
+      gap: .5rem;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font: 600 .875rem var(--font);
+      border-radius: .75rem;
+      cursor: pointer;
+    }
+    #theme { margin-top: .75rem; padding-inline: .875rem; }
+    #copy { flex: 1; background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .socials { gap: .5rem; }
+    .socials a { display: grid; place-items: center; }
+    .socials svg { width: 1.25rem; height: 1.25rem; fill: currentColor; stroke: none; }
+    .sun, [data-theme="dark"] .moon { display: none; }
+    [data-theme="dark"] .sun { display: block; }
+    .fallback { margin-top: .75rem; overflow-wrap: anywhere; color: var(--muted); user-select: all; }
+    [hidden] { display: none; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    button:disabled { cursor: progress; opacity: .65; }
+    @media (hover: hover) {
+      button:hover, .socials a:hover { background: var(--soft); border-color: var(--muted); }
+      #copy:hover { background: color-mix(in srgb, var(--accent) 90%, var(--card)); }
+    }
+    button:active, .socials a:active { background: var(--hover); }
+    #copy:active { background: var(--ink); }
+    @media (max-width: 23rem) {
+      ul { gap: .375rem; }
+      li { padding-inline: .5rem; }
+      .actions { gap: .5rem; }
+    }
+    @media (max-width: 19rem) {
+      #copy { flex-basis: 100%; }
+      .socials { margin-inline: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="name">
+    <canvas width="216" height="80" aria-hidden="true"></canvas>
+    <div class="content">
+      <div class="identity">
+        <span class="initials" aria-hidden="true">PG</span>
+        <button id="theme" type="button">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+          </svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </svg>
+          <span>Dark mode</span>
+        </button>
+      </div>
+      <h1 id="name">Prathamesh Gursal</h1>
+      <p class="role">Full-stack &amp; AI engineer</p>
+      <p class="location">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+          <circle cx="12" cy="10" r="2.5"/>
+        </svg>
+        Pune, India
+      </p>
+      <ul aria-label="Technical skills">
+        <li>MERN Stack</li>
+        <li>Gen AI</li>
+        <li>Javascript</li>
+      </ul>
+      <div class="actions">
+        <button id="copy" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="8" y="8" width="13" height="13" rx="2"/>
+            <path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/>
+          </svg>
+          <span role="status">Copy email</span>
+        </button>
+        <nav class="socials" aria-label="Social profiles">
+          <a href="https://github.com/prathamesh424" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57v-2.235c-3.34.72-4.045-1.415-4.045-1.415-.545-1.385-1.335-1.755-1.335-1.755-1.09-.745.08-.73.08-.73 1.205.085 1.84 1.235 1.84 1.235 1.07 1.83 2.81 1.3 3.495.995.11-.775.42-1.305.765-1.605-2.665-.3-5.465-1.335-5.465-5.935 0-1.31.465-2.38 1.235-3.22-.125-.305-.535-1.525.115-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.295-1.23 3.295-1.23.655 1.655.245 2.875.12 3.18.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.63-5.475 5.93.43.37.815 1.105.815 2.225v3.29c0 .32.215.68.825.565A12 12 0 0 0 12 0Z"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/prathamesh-gursal-1a44a8272/" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm1.2 8.2V20h3.3V9.2Zm1.65-5.4a1.92 1.92 0 1 0 0 3.84 1.92 1.92 0 0 0 0-3.84ZM10 9.2V20h3.3v-5.35c0-1.4.26-2.76 2-2.76 1.72 0 1.74 1.6 1.74 2.85V20h3.3v-5.94c0-2.92-.63-5.16-4.04-5.16-1.63 0-2.72.9-3.17 1.76V9.2Z" fill-rule="evenodd"/>
+            </svg>
+          </a>
+        </nav>
+      </div>
+      <p class="fallback" role="status" hidden></p>
+      <noscript><a href="mailto:prathameshgursal42@gmail.com">Email Prathamesh</a></noscript>
+    </div>
+  </main>
+  <script>
+    const themeButton = document.querySelector('#theme');
+    const preference = window.matchMedia('(prefers-color-scheme: dark)');
+    const storageKey = 'pg-profile-theme';
+    let choice;
+
+    // Draw at low resolution to preserve crisp pixel edges at any card size.
+    function drawHills(dark) {
+      const canvas = document.querySelector('canvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const styles = getComputedStyle(document.documentElement);
+      const paint = name => { ctx.fillStyle = styles.getPropertyValue('--' + name); };
+      const block = (x, y, w, h) => ctx.fillRect(x, y, w, h);
+
+      function disc(x, y, radius) {
+        for (let row = -radius; row <= radius; row++) {
+          const half = Math.round(Math.sqrt(radius * radius - row * row));
+          block(x - half, y + row, 2 * half + 1, 1);
+        }
+      }
+
+      function ridge(points, color, forest = false) {
+        paint(color);
+        for (let i = 1; i < points.length; i++) {
+          const [start, height] = points[i - 1];
+          const [end, nextHeight] = points[i];
+          for (let x = start; x < end; x++) {
+            const y = Math.round(height + (nextHeight - height) * (x - start) / (end - start));
+            block(x, y, 1, canvas.height - y);
+            if (forest && x % 5 === 0) {
+              const size = 4 + (x * 13) % 9;
+              for (let row = 0; row <= size; row++) {
+                const width = Math.floor(row / 3);
+                block(x - width, y - size + row, 2 * width + 1, 1);
+              }
+            }
+          }
+        }
+      }
+
+      paint('sky');
+      block(0, 0, canvas.width, canvas.height);
+      paint('sun');
+      disc(75, 30, 13);
+      if (dark) {
+        paint('sky');
+        disc(81, 26, 12);
+        paint('sun');
+        for (let i = 1; i <= 30; i++) block((i * 73) % 216, (i * i * 7) % 37 + 3, 1, 1);
+      }
+      paint('cloud');
+      for (const [x, y] of [[9, 16], [97, 24], [170, 10], [37, 32]]) {
+        block(x, y, 29, 1);
+        block(x + 6, y - 2, 16, 2);
+        block(x + 11, y - 3, 7, 1);
+      }
+      ridge([[0, 36], [12, 33], [30, 42], [46, 38], [61, 44], [79, 40], [90, 43], [109, 35], [116, 35], [137, 44], [216, 31]], 'far');
+      ridge([[0, 37], [28, 47], [44, 46], [80, 57], [100, 49], [120, 46], [139, 40], [163, 50], [216, 35]], 'middle');
+      ridge([[0, 63], [54, 66], [85, 60], [126, 50], [143, 35], [148, 31], [176, 31], [187, 43], [216, 50]], 'ridge');
+      // Fort walls and a flag on the summit.
+      block(147, 27, 30, 5);
+      block(154, 23, 8, 5);
+      block(165, 25, 6, 3);
+      for (let x = 147; x < 177; x += 4) block(x, 25, 2, 3);
+      block(157, 12, 1, 12);
+      paint('flag');
+      for (let i = 0; i < 5; i++) block(158, 12 + i, 9 - i * 2, 1);
+      ridge([[0, 49], [32, 59], [72, 71], [108, 76], [145, 62], [161, 64], [190, 54], [216, 47]], 'trees', true);
+    }
+
+    function setTheme(theme) {
+      const dark = theme === 'dark';
+      document.documentElement.dataset.theme = theme;
+      themeButton.querySelector('span').textContent = dark ? 'Light mode' : 'Dark mode';
+      drawHills(dark);
+    }
+
+    try {
+      choice = localStorage.getItem(storageKey);
+    } catch {
+      // Local files can run with browser storage disabled.
+    }
+    setTheme(choice || (preference.matches ? 'dark' : 'light'));
+    preference.addEventListener('change', event => {
+      if (!choice) setTheme(event.matches ? 'dark' : 'light');
+    });
+    themeButton.addEventListener('click', () => {
+      choice = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(choice);
+      try {
+        localStorage.setItem(storageKey, choice);
+      } catch {
+        // The chosen theme still applies for this visit.
+      }
+    });
+
+    const copyButton = document.querySelector('#copy');
+    const feedback = copyButton.querySelector('span');
+    const fallback = document.querySelector('.fallback');
+    const email = 'prathameshgursal42@gmail.com';
+    let resetLabel;
+
+    copyButton.addEventListener('click', async () => {
+      clearTimeout(resetLabel);
+      copyButton.disabled = true;
+      feedback.textContent = 'Copying…';
+      try {
+        await navigator.clipboard.writeText(email);
+        feedback.textContent = 'Email copied';
+        fallback.hidden = true;
+      } catch {
+        fallback.hidden = false;
+        fallback.textContent = email;
+        const selection = window.getSelection();
+        selection.selectAllChildren(fallback);
+        feedback.textContent = 'Copy manually';
+      } finally {
+        copyButton.disabled = false;
+        resetLabel = setTimeout(() => { feedback.textContent = 'Copy email'; }, 2500);
+      }
+    });
+  </script>
+</body>
+</html>
